@@ -5,7 +5,7 @@ from pypdf import PdfReader
 
 
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../ncert-biology")
-META = Path("../RAGUnderPressure/data")
+META = Path(sys.argv[2] if len(sys.argv) > 2 else "../RAGUnderPressure/data")
 
 docs = json.loads((META / "manifest.json").read_text(encoding="utf-8"))["documents"]
 lines = (META / "pages.jsonl").read_text(encoding="utf-8").splitlines()
